@@ -15,7 +15,7 @@ import {
 const navigation = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Report Catalog', href: '/dashboard/reports', icon: FolderOpen },
-  { label: 'Sales Report', href: '/dashboard/reports/sales', icon: TrendingUp },
+  { label: 'Adsales Performance', href: '/dashboard/reports/sales', icon: TrendingUp },
   { label: 'Marketing Report', href: '/dashboard/reports/marketing', icon: Megaphone },
   { label: 'Data Sources', href: '/dashboard/data', icon: Database },
   { label: 'Settings', href: '/dashboard/settings', icon: Settings },

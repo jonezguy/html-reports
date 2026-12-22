@@ -1,7 +1,7 @@
 export type Kpi = {
   label: string;
   value: string;
-  delta: string;
+  delta?: string;
   positive?: boolean;
   helper?: string;
 };
@@ -67,6 +67,30 @@ export type DataSource = {
   description: string;
   status: 'Mock' | 'Planned' | 'Connected';
   detail: string;
+};
+
+export type AdSalesMetric = {
+  label: string;
+  value: string;
+  delta?: string;
+  deltaValue?: number;
+};
+
+export type AdSalesTableRow = {
+  period: string;
+  totalBookings: number;
+  salesPipeline: number;
+  financePipeline: number;
+  salesBudgetTY: number;
+  salesBookedDollarBudget: number;
+  salesBookedPercentBudget: number;
+};
+
+export type AdSalesPacing = {
+  label: string;
+  value: string;
+  percent: string;
+  positive?: boolean;
 };
 
 export const overviewKpis: Kpi[] = [
@@ -197,10 +221,10 @@ export const recentOrders: OrderRow[] = [
 
 export const reportCatalog: Report[] = [
   {
-    title: 'Sales Performance',
-    description: 'Revenue, orders, and pipeline by region with interactive filters.',
+    title: 'Adsales Performance',
+    description: 'FY27 bookings, pipeline, and pacing to budget with multi-dimensional filters.',
     owner: 'Revenue Ops',
-    updated: 'Dec 22, 2026',
+    updated: 'Dec 23, 2026',
     status: 'Live',
     tags: ['Sales', 'Revenue'],
     href: '/dashboard/reports/sales',
@@ -294,3 +318,145 @@ export const dataSources: DataSource[] = [
     detail: 'Will support preview, validation, and saved datasets.',
   },
 ];
+
+export const adSalesFilters = {
+  gm: ['All', 'GM A', 'GM B', 'GM C'],
+  ppg: ['All', 'PPG 1', 'PPG 2', 'PPG 3'],
+  gcp: ['All', 'GCP X', 'GCP Y', 'GCP Z'],
+  revenueType: ['All', 'Direct', 'Programmatic', 'Premium'],
+  adtype: ['All', 'Display', 'Video', 'Audio'],
+  industry: ['All', 'Retail', 'Finance', 'Automotive', 'Technology'],
+  revenuePillar: ['All', 'Digital', 'Print', 'Events'],
+  revenueGroupSubtype: ['All', 'Display', 'Video', 'Native'],
+  revenueSplit: ['All', 'Brand', 'Performance'],
+  tubiFlag: ['All', 'Yes', 'No'],
+};
+
+export const adSalesKpis: AdSalesMetric[] = [
+  { label: 'Week 26', value: '$284.6K', delta: '+12.4%', deltaValue: 12.4 },
+  { label: 'Dec', value: '$245.2K', delta: '+8.7%', deltaValue: 8.7 },
+  { label: 'Q2', value: '$672.3K', delta: '+5.2%', deltaValue: 5.2 },
+  { label: 'YTD', value: '$1.28M', delta: '+10.1%', deltaValue: 10.1 },
+  { label: 'Full Year', value: '$2.4M', delta: '+3.8%', deltaValue: 3.8 },
+  { label: 'STLY', value: '$1.16M', delta: '+10.3%', deltaValue: 10.3 },
+];
+
+export const adSalesTable: AdSalesTableRow[] = [
+  {
+    period: 'Jan',
+    totalBookings: 184000,
+    salesPipeline: 195000,
+    financePipeline: 188000,
+    salesBudgetTY: 175000,
+    salesBookedDollarBudget: 9000,
+    salesBookedPercentBudget: 5.1,
+  },
+  {
+    period: 'Feb',
+    totalBookings: 198000,
+    salesPipeline: 210000,
+    financePipeline: 202000,
+    salesBudgetTY: 180000,
+    salesBookedDollarBudget: 18000,
+    salesBookedPercentBudget: 10.0,
+  },
+  {
+    period: 'Mar',
+    totalBookings: 179000,
+    salesPipeline: 185000,
+    financePipeline: 180000,
+    salesBudgetTY: 190000,
+    salesBookedDollarBudget: -11000,
+    salesBookedPercentBudget: -5.8,
+  },
+  {
+    period: 'Apr',
+    totalBookings: 215000,
+    salesPipeline: 225000,
+    financePipeline: 218000,
+    salesBudgetTY: 200000,
+    salesBookedDollarBudget: 15000,
+    salesBookedPercentBudget: 7.5,
+  },
+  {
+    period: 'May',
+    totalBookings: 232000,
+    salesPipeline: 245000,
+    financePipeline: 238000,
+    salesBudgetTY: 220000,
+    salesBookedDollarBudget: 12000,
+    salesBookedPercentBudget: 5.5,
+  },
+  {
+    period: 'Jun',
+    totalBookings: 249000,
+    salesPipeline: 260000,
+    financePipeline: 252000,
+    salesBudgetTY: 240000,
+    salesBookedDollarBudget: 9000,
+    salesBookedPercentBudget: 3.8,
+  },
+  {
+    period: 'Jul',
+    totalBookings: 237000,
+    salesPipeline: 250000,
+    financePipeline: 242000,
+    salesBudgetTY: 230000,
+    salesBookedDollarBudget: 7000,
+    salesBookedPercentBudget: 3.0,
+  },
+  {
+    period: 'Aug',
+    totalBookings: 260000,
+    salesPipeline: 275000,
+    financePipeline: 265000,
+    salesBudgetTY: 250000,
+    salesBookedDollarBudget: 10000,
+    salesBookedPercentBudget: 4.0,
+  },
+  {
+    period: 'Sep',
+    totalBookings: 273000,
+    salesPipeline: 285000,
+    financePipeline: 278000,
+    salesBudgetTY: 260000,
+    salesBookedDollarBudget: 13000,
+    salesBookedPercentBudget: 5.0,
+  },
+  {
+    period: 'Oct',
+    totalBookings: 269000,
+    salesPipeline: 280000,
+    financePipeline: 272000,
+    salesBudgetTY: 265000,
+    salesBookedDollarBudget: 4000,
+    salesBookedPercentBudget: 1.5,
+  },
+  {
+    period: 'Nov',
+    totalBookings: 292000,
+    salesPipeline: 305000,
+    financePipeline: 298000,
+    salesBudgetTY: 280000,
+    salesBookedDollarBudget: 12000,
+    salesBookedPercentBudget: 4.3,
+  },
+  {
+    period: 'Dec',
+    totalBookings: 285000,
+    salesPipeline: 295000,
+    financePipeline: 288000,
+    salesBudgetTY: 285000,
+    salesBookedDollarBudget: 0,
+    salesBookedPercentBudget: 0.0,
+  },
+];
+
+export const adSalesPacing: AdSalesPacing[] = [
+  { label: 'Last Year', value: '$1.16M', percent: '—' },
+  { label: 'Booked % of LY Final', value: '—', percent: '110.3%', positive: true },
+  { label: 'STLY', value: '$1.16M', percent: '—' },
+  { label: 'Booked % of STLY', value: '—', percent: '110.3%', positive: true },
+  { label: 'Next Year', value: '$2.6M', percent: '49.2%', positive: true },
+];
+
