@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HTML Reports
 
-## Getting Started
+A secure business intelligence and reporting web app built with Next.js, TypeScript, and Tailwind CSS. It is intended to replace the current Data Studio reporting suite with a customizable internal workspace.
 
-First, run the development server:
+## Current status
+
+- Username/password login with a signed, HTTP-only session cookie
+- Protected application shell with responsive sidebar navigation
+- Overview dashboard with KPI cards and sample charts
+- Report catalog plus sample Sales and Marketing reports
+- Data source planning page for the future BigQuery integration
+- All report data is currently mocked for UI development
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and configure the values below. A local `.env.local` is already gitignored.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+AUTH_USERNAME=admin
+AUTH_PASSWORD=change-me
+AUTH_USER_ID=admin
+AUTH_DISPLAY_NAME="Report Admin"
+SESSION_SECRET=replace-with-a-long-random-secret
+```
 
-## Learn More
+Generate a session secret with:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+openssl rand -base64 32
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For local development only, the default credentials are `admin` / `change-me`. Change them before deploying.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run start    # Run the production server
+npm run lint     # Run ESLint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Architecture notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/proxy.ts` performs optimistic auth redirects for page routes.
+- `src/lib/session.ts` creates and verifies signed JWT session cookies with `jose`.
+- `src/lib/auth.ts` validates credentials from environment variables.
+- `src/lib/dal.ts` verifies the session in server components and route handlers.
+- `src/lib/mock-data.ts` contains the sample datasets used by the current reports.
+
+## Next steps
+
+- Replace mock datasets with BigQuery-backed server-side queries.
+- Add role-based access control and per-report permissions.
+- Add saved filters, date ranges, scheduled exports, and report builder layouts.
+- Move credentials to a secrets manager for deployed environments.
